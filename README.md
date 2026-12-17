@@ -18,6 +18,44 @@ possible.
 dotnet tool install -g Markdowned.Cli
 ```
 
+### Native binary
+
+Each [release](https://github.com/kudima03/markdowned/releases) carries a self-contained Native AOT
+binary, so no .NET is needed. Each zip holds one file: `markdowned` (`markdowned.exe` on Windows).
+
+| Platform | Asset |
+|---|---|
+| Linux x64 | `markdowned-<version>-linux-x64.zip` |
+| Linux arm64 | `markdowned-<version>-linux-arm64.zip` |
+| macOS arm64 (Apple silicon) | `markdowned-<version>-osx-arm64.zip` |
+| Windows x64 | `markdowned-<version>-win-x64.zip` |
+
+The asset names contain the version, so there is no fixed "latest" download URL. Look up the
+latest release first, then download, unzip and run it (Linux x64 shown; use another asset name
+from the table for another platform):
+
+```shell
+VERSION=$(wget -qO- https://api.github.com/repos/kudima03/markdowned/releases/latest \
+  | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p')
+wget "https://github.com/kudima03/markdowned/releases/download/$VERSION/markdowned-$VERSION-linux-x64.zip"
+unzip "markdowned-$VERSION-linux-x64.zip"
+./markdowned --version
+sudo mv markdowned /usr/local/bin/   # optional: put it on the PATH
+```
+
+To install a specific version, set `VERSION` to its tag, for example
+`VERSION=0.1.0-preview.0.2.0`. On macOS use the `osx-arm64` asset (`curl -L -O` in place of
+`wget` if `wget` is not installed). On Windows, in PowerShell:
+
+```powershell
+$Version = (Invoke-RestMethod https://api.github.com/repos/kudima03/markdowned/releases/latest).tag_name
+Invoke-WebRequest "https://github.com/kudima03/markdowned/releases/download/$Version/markdowned-$Version-win-x64.zip" -OutFile markdowned.zip
+Expand-Archive markdowned.zip -DestinationPath .
+.\markdowned.exe --version
+```
+
+The binary needs the same browser as the tool (see the next paragraph).
+
 The first run without `--browser` downloads a pinned `chrome-headless-shell` (about 120 MB) into
 the per-user cache; `markdowned install-browser` does it ahead of time. On a minimal Linux
 machine Chromium needs shared libraries, e.g. on Debian/Ubuntu:
