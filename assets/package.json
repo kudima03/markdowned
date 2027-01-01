@@ -8,7 +8,7 @@
     "build": "node build.mjs"
   },
   "dependencies": {
-    "@wooorm/starry-night": "^3.0.0",
+    "@wooorm/starry-night": "^3.12.0",
     "github-markdown-css": "^5.9.0",
     "mathjax-full": "^3.2.2",
     "mermaid": "^12.2.0"
